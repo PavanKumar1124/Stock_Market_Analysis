@@ -1,93 +1,45 @@
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <link rel="stylesheet" type = "text/css" href="http://cdn.pydata.org/bokeh/release/bokeh-1.3.4.min.css">
-    <link rel="stylesheet" type = "text/css" href="http://cdn.pydata.org/bokeh/release/bokeh-widgets-1.3.4.min.css">
-    <link rel="stylesheet" type = "text/css" href="http://cdn.pydata.org/bokeh/release/bokeh-tables-1.3.4.min.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
-    <link rel="stylesheet" href="{% static './CSS/result.css' %}">
-</head>
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <meta http-equiv="X-UA-Compatible" content="ie=edge"> <title>SPD - Stock Analysis Result</title> <!-- Bokeh CSS --> <link rel="stylesheet" href="https://cdn.pydata.org/bokeh/release/bokeh-1.3.4.min.css"> <link rel="stylesheet" href="https://cdn.pydata.org/bokeh/release/bokeh-widgets-1.3.4.min.css"> <link rel="stylesheet" href="https://cdn.pydata.org/bokeh/release/bokeh-tables-1.3.4.min.css"> <!-- Font Awesome & Custom CSS --> <link rel="stylesheet" href="{% static 'fontawesome-free-5.9.0-web/css/all.min.css' %}"> <link rel="stylesheet" href="{% static 'CSS/result.css' %}"> <style> body { background: #0f172a; color: #f1f5f9; font-family: "Poppins", sans-serif; margin: 0; padding: 0; overflow-x: hidden; } /* Navbar */ nav { background: #1e293b; padding: 12px 40px; display: flex; justify-content: space-between; align-items: center; color: white; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3); } nav a { color: #e2e8f0; text-decoration: none; margin-left: 20px; transition: 0.3s; } nav a:hover { color: #38bdf8; } /* Page title */ .title { text-align: center; font-size: 2rem; color: #38bdf8; margin: 25px 0 10px; } .summary { text-align: center; text-transform: uppercase; color: #facc15; letter-spacing: 2px; margin-top: 30px; } /* Table and summary block */ .tabcont { background: #1e293b; border-radius: 10px; padding: 20px; margin: 20px auto; width: 90%; overflow-x: auto; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); } /* Graph container */ .minicon { display: flex; flex-wrap: wrap; justify-content: center; margin: 30px 0; } .graph1, .Gtitle { background: #1e293b; border-radius: 10px; padding: 20px; margin: 15px; flex: 1 1 500px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); } h3.subtitle1 { text-align: center; color: #22d3ee; margin-bottom: 10px; } /* Footer Graphs */ .bar_area { display: flex; flex-wrap: wrap; justify-content: center; margin: 20px auto; width: 95%; } .bar2 { background: #1e293b; border-radius: 10px; padding: 20px; margin: 15px; flex: 1 1 500px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); } h3.bar_title { text-align: center; color: #10b981; margin-bottom: 10px; } /* Footer */ footer { text-align: center; background: #111827; color: #9ca3af; padding: 15px; margin-top: 30px; font-size: 14px; } /* Back button */ .back-btn { display: inline-block; margin: 15px 0; background: #2563eb; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; transition: 0.3s; } .back-btn:hover { background: #1d4ed8; } </style> </head> <body> <!-- 🔹 Navbar --> <nav> <div><strong>📈 SPD - Stock Dashboard</strong></div> <div> <a href="{% url 'home' %}">Home</a> <a href="{% url 'pretool' %}">Predict Again</a> <a href="/admin/">Admin</a> </div> </nav> <!-- 🔹 Main Content --> <div class="comcont"> <h2 class="title">{{ company|safe }}</h2> </div> <div class="sum"> <h3 class="summary">Summary</h3> </div> <div class="tabcont"> {{ tabcontent|safe }} </div> <div class="sum"> <h3 class="summary">Visual Analysis</h3> </div> <div class="minicon"> <div class="graph1"> <h3 class="subtitle1">Open vs Close (Last 10 Years)</h3> {{ divi|safe }} </div>
+<div class="Gtitle">
+  <h3 class="subtitle1">Last 10 Days Trend</h3>
+  <div class="last_20">
+    {{ last_20|safe }}
+  </div>
+</div>
+</div> <!-- 🔹 Footer Graphs --> <div class="bar_area"> <div class="bar2"> <h3 class="bar_title">Year-Wise High Values</h3> {{ bar_high|safe }} </div>
+<div class="bar2">
+  <h3 class="bar_title">Year-Wise Low Values</h3>
+  {{ bar_low|safe }}
+</div>
+</div> <div class="bar_area"> <div class="bar2"> <h3 class="bar_title">Year-Wise Adjusted Close</h3> {{ bar_adj|safe }} </div>
+<div class="bar2">
+  <h3 class="bar_title">Year-Wise Close Volume</h3>
+  {{ bar_vol|safe }}
+</div>
 
-    <body>
-        <div class="full">
-            <!-------ID1 Start--------->
-            <div class="comcont">
-                <div class="comtit">
-                    <h2 class="title">{{company | safe}}</h2>
-                </div>
-            </div>
-            <!------END of ID1--------->
-            <!----start of ID2------->
-            <div class="sum">
-                <h3 class="summary">summary</h3>
-            </div>
-            <!-------end of ID2----->
-            <!--------start of ID3-->
-            <div class="tabcont">
-                {{tabcontent | safe}}
-            </div>
-            <!-------end of ID3----->
-            <!------start of ID4--->
-            <div class="sum">
-                <h3 class="summary">visualization</h3>
-            </div>
-            <!-------end of ID4---->
-            <div class="minicon">
-                <div class="cell1">
-                    <div class="graph1">
-                            <h3 class="subtitle1">Open And Close Graph of Last 10 Years</h3>
-                     {{divi | safe}}
-                    </div> 
-                </div>
-                <div class="cell2">
-                </div>
-                <div class="cell3">
-                    <div class="Gtitle">
-                        <h3 class="subtitle1">last 10 days trend</h3>
-                        <div class="last_20">
-                        {{last_20|safe}}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="footer">
-        <div class="bar_area">
-            
-            <div class="bar2">
-                <h3 class="bar_title">Year-Wise High Values</h3>
-                {{bar_high | safe}}
-            </div>
-            <div class="bar2">
-                    <h3 class="bar_title">Year-Wise Low Values</h3>
-                    {{bar_low | safe}}
-            </div>
-        </div>
-        <div class="bar_area">
-            <div class="bar2">
-                    <h3 class="bar_title">Year-Wise Adj Close Values</h3>
-                    {{bar_adj | safe}}
-            </div>
-            <div class="bar2">
-                    <h3 class="bar_title">Year-Wise Close Graph</h3>
-                    {{bar_vol | safe}}
-            </div>
-        </div>
-        </div>
-    </body>
-<script type="text/javascript" src="http://cdn.pydata.org/bokeh/release/bokeh-1.3.4.min.js"></script>
-<script type="text/javascript" src="http://cdn.pydata.org/bokeh/release/bokeh-api-1.3.4.min.js"></script>
-<script type="text/javascript" src="http://cdn.pydata.org/bokeh/release/bokeh-tables-1.3.4.min.js"></script>
-<script type="text/javascript" src="http://cdn.pydata.org/bokeh/release/bokeh-widgets-1.3.4.min.js"></script>
-{{script | safe}}
-{{script1 | safe}}
-{{script2 | safe}}
-{{script3 | safe}}
-{{script4 | safe}}
+</div> <div style="text-align:center;"> <a href="{% url 'pretool' %}" class="back-btn"> <i class="fas fa-arrow-left"></i> Back to Prediction Tool </a> </div> <footer> <p>Copyright © 2025 Stock Prediction Device | All Rights Reserved</p> </footer> <!-- Bokeh Scripts --> <script src="https://cdn.pydata.org/bokeh/release/bokeh-1.3.4.min.js"></script> <script src="https://cdn.pydata.org/bokeh/release/bokeh-api-1.3.4.min.js"></script> <script src="https://cdn.pydata.org/bokeh/release/bokeh-tables-1.3.4.min.js"></script> <script src="https://cdn.pydata.org/bokeh/release/bokeh-widgets-1.3.4.min.js"></script>
 
-</html>
+{{ script|safe }}
+{{ script1|safe }}
+{{ script2|safe }}
+{{ script3|safe }}
+{{ script4|safe }}
+
+</body> </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

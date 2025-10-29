@@ -2,325 +2,366 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>SPD - Stock Prediction Device</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <title>Stock Market Analysis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Bootstrap & Font Awesome -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'fontawesome-free-5.9.0-web/css/all.min.css' %}">
-    <link rel="stylesheet" href="{% static './CSS/styles.css' %}">
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'fontawesome-free-5.9.0-web/css/all.min.css' %}">
+  <link rel="stylesheet" href="{% static './CSS/styles.css' %}">
 
-    <!-- Favicons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="{% static './images/favi/apple-touch-icon.png' %}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{% static './images/favi/favicon-32x32.png' %}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{% static './images/favi/favicon-16x16.png' %}">
-    <link rel="manifest" href="{% static './images/favi/site.webmanifest' %}">
+  <!-- Favicons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static './images/favi/apple-touch-icon.png' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static './images/favi/favicon-32x32.png' %}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{% static './images/favi/favicon-16x16.png' %}">
+  <link rel="manifest" href="{% static './images/favi/site.webmanifest' %}">
 
-    <!-- Custom CSS -->
-    <style>
-        body {font-family: Arial, sans-serif;background: #f5f6fa;margin: 0;}
-        form {background: #fff;padding: 30px 40px;border-radius: 8px;box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);width: 300px;}
-        h2 {text-align: center;margin-bottom: 20px;color: #2f3640;}
-        label {display: block;margin-bottom: 6px;font-weight: bold;color: #353b48;}
-        input {width: 100%;padding: 10px;border: 1px solid #dcdde1;border-radius: 4px;font-size: 14px;}
-        input:focus {outline: none;border-color: #00a8ff;box-shadow: 0 0 3px #00a8ff;}
-        .button1 {width: 100%;padding: 10px;background-color: #00a8ff;border: none;border-radius: 4px;color: white;font-size: 16px;cursor: pointer;}
-        .button1:hover {background-color: #0097e6;}
-        .message {margin-top: 15px;text-align: center;font-weight: bold;}
-        .success {color: green;}
-        .error {color: red;}
-        .signUp, .logIn {display: none; justify-content: center; align-items: center; height: 100vh;}
-        .container-home {display: none;}
-        .logout-container {justify-content: end;display: flex;}
-        #logoutBtn {padding: 10px 20px;background-color: #e84118;color: white;border: none;border-radius: 4px;font-size: 16px;cursor: pointer;}
-        #logoutBtn:hover {background-color: #c23616;}
-    </style>
+  <!-- Custom Styling -->
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      background: #f5f6fa;
+      font-family: "Poppins", sans-serif;
+      font-size: clamp(14px, 1.5vw, 18px);
+      scroll-behavior: smooth;
+    }
+
+    /* Forms */
+    form {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 400px;
+    }
+
+    h2 { text-align: center; margin-bottom: 20px; color: #2f3640; }
+    label { display: block; margin-bottom: 6px; font-weight: bold; color: #353b48; }
+    input { width: 100%; padding: 10px; border: 1px solid #dcdde1; border-radius: 4px; font-size: 14px; }
+    input:focus { outline: none; border-color: #00a8ff; box-shadow: 0 0 3px #00a8ff; }
+
+    .button1 {
+      width: 100%;
+      padding: 10px;
+      background-color: #00a8ff;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .button1:hover { background-color: #0097e6; }
+
+    .message { margin-top: 15px; text-align: center; font-weight: bold; }
+    .success { color: green; }
+    .error { color: red; }
+
+    .signUp, .logIn {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      width: 100%;
+    }
+
+    .container-home { display: none; width: 100%; min-height: 100vh; }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 40px;
+      background-color: #fff;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav_links a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #2f3640;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .nav_links a:hover { color: #e84118; }
+
+    #logoutBtn {
+      padding: 8px 20px;
+      background-color: #e84118;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #logoutBtn:hover { background-color: #c23616; }
+
+    /* Predict Banner */
+    .tool_center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #2c0c0c;
+      color: white;
+      letter-spacing: 4px;
+      padding: 15px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .tool_center:hover { background-color: #4b1a1a; box-shadow: 0 0 10px rgba(255,255,255,0.4); }
+
+    /* Hero */
+    .hero, .hero_1, .hero_2, .hero_3 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+      padding: 40px;
+      color: #2f3640;
+    }
+
+    .hero_title { font-size: 3rem; }
+    .btn_white {
+      display: inline-block;
+      margin-top: 20px;
+      background: #000;
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .btn_white:hover { background: #e84118; }
+
+    /* About Section */
+    .about_info { padding: 20px; }
+    .read-more-content {
+      display: none;
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #eee;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .footer_links a {
+      color: #eee;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+    .footer_links a:hover { color: #e84118; }
+  </style>
 </head>
+
 <body>
-
-<!-- Signup Section -->
-<div class="signUp">
+  <!-- Signup -->
+  <div class="signUp">
     <form id="signupForm">
-        <h2>Sign Up</h2>
-        <div><label>Name:</label><input type="text" class="name" required /></div>
-        <div><label>Email:</label><input type="email" class="email" required /></div>
-        <div><label>Password:</label><input type="password" class="password" required /></div>
-        <button class="button1" type="submit">Sign Up</button>
+      <h2>Sign Up</h2>
+      <div><label>Name:</label><input type="text" class="name" required /></div>
+      <div><label>Email:</label><input type="email" class="email" required /></div>
+      <div><label>Password:</label><input type="password" class="password" required /></div>
+      <button class="button1" type="submit">Sign Up</button>
     </form>
-</div>
+  </div>
 
-<!-- Login Section -->
-<div class="logIn">
+  <!-- Login -->
+  <div class="logIn">
     <form id="loginForm">
-        <h2>Login</h2>
-        <div><label>Email:</label><input type="email" class="email" required /></div>
-        <div><label>Password:</label><input type="password" class="password" required /></div>
-        <button class="button1" type="submit">Login</button>
-        <div id="message" class="message"></div>
+      <h2>Login</h2>
+      <div><label>Email:</label><input type="email" class="email" required /></div>
+      <div><label>Password:</label><input type="password" class="password" required /></div>
+      <button class="button1" type="submit">Login</button>
+      <div id="message" class="message"></div>
     </form>
-</div>
+  </div>
 
-<!-- Home Section (original home.html) -->
-<div class="container-home">
-    <body>
-       <!-- Header-->
-        <header id="home">
-            <!-- nav bar-->
-            <div class="navbar">
-            <nav class="navbar">
-                <div class="nav_center">
-                    <!-- nav header -->
-                    <div class="nav_header">
-                        <a href="home.html"><img src="{% static '.\images\logo.jpg' %}" alt="logo" class="nav_logo" width="100px" height="40px" /></a>
-                        <button type="button" class="nav_toggle" id="nav_toggle" aria-label="nav_toggler">
-                            <i class="fas fa-bars"></i>
-                        </button>
-                    </div>
-                    <!-- End of nav bar header -->
-                    <!-- Nav bar links -->
-                    <div class="nav_links" id="nav_links">
-                            <a href="#home" class="nav_link scroll_link">home</a>
-                            <a href="#sc1" class="nav_link scroll_link">most active</a>
-                            <a href="#sc2" class="nav_link scroll_link">most reliable</a>
-                            <a href="#sc3" class="nav_link scroll_link">top Gainers</a>
-                            <a href="#sc4" class="nav_link scroll_link">top Losers</a>
-                            <a href="#sc5" class="nav_link scroll_link">about us</a>
-                            <div class="logout-container">
-                                <button id="logoutBtn">Logout</button>
-                            </div>
-                    </div>
-                    <!-- End of nav links-->
-                    <!-- Social media nav -->
-                    <div class="nav_icons">
-                            <a href="{% static 'https://www.twitter.com' %}" target="
-                            _blank" class="nav_icon"><i class="fab fa-twitter"></i></a>
-                            <a href="{% static 'https://www.facebook.com' %}" target="
-                            _blank" class="nav_icon"><i class="fab fa-facebook"></i></a>
-                            <a href="{% static 'https://www.linkedin.com' %}" target="
-                            _blank" class="nav_icon"><i class="fab fa-linkedin"></i></a>
-                            <a href="{% static 'https://www.pinterest.com' %}" target="
-                            _blank" class="nav_icon"><i class="fab fa-pinterest"></i></a>
-                    </div>
-                    <!-- End of social media -->
-                </div>
-    
-            </nav>
-            <nav class="navbar1">
-                <div class="tool_center">
-                    <a href="pretool.html" class="tool_link" target="_blank"><span class="thumb thumbl"><i class="fas fa-arrow-right fa-lg"></i></span>click here to predict success in stock market<span class="thumb thumbr"><i class="fas fa-arrow-left fa-lg"></i></a>
-    
-                </div>
-            </nav>
-             
-            </div>
-    
-    
-            <!-- below navigation -->
-            <!-- MOST ACTIVE -->
-    
-            
-            <div class="hero" id="sc1">
-                <div class="hero_banner">
-                    <h1 class="hero_title">Most <span class="subtitle sp">Active</span></h1>
-                    <p class="hero_text">
-                        Top 10 companies participating very actively in the market amongst the others.
-                    </p>
-                    <a href="mostactive.html" class="btn_white">Check</a>
-                </div>
-            </div>
-            <div class="separator"></div>
-    
-            <!-- END OF MOST ACTIVE -->
-            <!-- GLOBAL MARKETERS -->
-            <div class="hero_1" id="sc2">
-                <div class="hero_banner_1">
-                    <h1 class="hero_title_1">Our <span class="subtitle sp">Recommendation</span></h1>
-                    <p class="hero_text_1">
-                        The most reliable companies to plan and invest our shares in.
-                    </p>
-                    <a href="globalmarket.html" class="btn_white">Check</a>
-                </div>
-            </div>
-            <div class="separator"></div>
-            <!-- END OF GLOBAL MARKETERS -->
-            <!-- TOP GAINERS -->
-            <div class="hero_2" id="sc3">
-                <div class="hero_banner_2">
-                    <h1 class="hero_title_2">Top <span class="subtitle sp">Gainers</span></h1>
-                    <p class="hero_text_2">
-                        Top 10 companies currently gaining most of the  profit!
-                    </p>
-                    <a href="topgainer.html" class="btn_white">Check</a>
-                </div>
-            </div>
-            <div class="separator"></div>
-            <!-- END OF TOP GAINERS -->
-            <!-- TOP LOSERS -->
-            <div class="hero_3" id="sc4">
-                <div class="hero_banner_3">
-                    <h1 class="hero_title_3">Top <span class="subtitle sp">Losers</span></h1>
-                    <p class="hero_text_3">
-                        Companies facing losses in their shares over the period.Not a good idea/time to invest in them!
-                    </p>
-                    <a href="toploser.html" class="btn_white">Check</a>
-                </div>
-            </div>
-            <div class="separator"></div>
-            <!-- END OF TOP LOSERS -->
-        </header>
-       <!-- End of Header -->
-       <!-- about -->
-       <section class="section about" id="sc5">
-           <!-- Title -->
-           <div class="title_wrapper">
-               <h2 class="title">about <span class="subtitle sp">us</span></h2>
-           </div>
-           <!-- End of Title -->
-           <!-- about center -->
-           <div class="about_center section_center">
-               <!-- about image -->
-                <article class="about_img">
-                    <img src="{% static './images/3.jpg' %}" class="about_photo" alt="About us">
-                </article>
-               <!-- end of about image -->
-               <!-- about info -->
-               <article class="about_info">
-                    <h3 class="about_info_title">Our Team</h3>
-                    <p><strong>We are students from Aditya College of Engineering and Technology</strong></p>
-                    <p><em>Department of Computer Science Engineering (Artificial Intelligence and Machine Learning)</em></p>
-                    <ul style="list-style-type: square; margin-left: 20px;">
-                        <li><strong>P. Gowri Shankar</strong> – Roll No: 22MH1A42C2</li>
-                        <li><strong>K. Eswar Pavan Kumar</strong> – Roll No: 22MH1A42A0</li>
-                        <li><strong>V. Murali Krishna</strong> – Roll No: 22MH1A4286</li>
-                        <li><strong>L. Sai Krishna</strong> – Roll No: 22MH1A42A8</li>
-                        <li><strong>T. Abhilash</strong> – Roll No: 22MH1A42D7</li>
-                    </ul>
-                    <p>We built this Stock Prediction Device as part of our academic journey to explore intelligent solutions in finance. 🧠📈</p>
-                    <a href="aboutus.html" class="btn_white">read more</a>
-                </article>
-    
-               <!-- end of about info -->
-           </div>
-    
-    
-           <!-- End of about center -->
-       </section>
-       <!-- end of about -->
-       <!-- Footer -->
-       <footer class="section footer">
-    
-            <!--footer Links-->
-            <div class="footer_links">
-                <a href="#home" class="footer_link scroll_link">home</a>
-                <a href="#sc1" class="footer_link scroll_link">most active</a>
-                <a href="#sc2" class="footer_link scroll_link">our reccomendation</a>
-                <a href="#sc3" class="footer_link scroll_link">top Gainers</a>
-                <a href="#sc4" class="footer_link scroll_link">top Losers</a>
-                <a href="#sc5" class="footer_link scroll_link">about us</a>
-            </div>
-            <!-- Footer Icons -->
-            <div class="footer_icons">
-                <a href="https://www.twitter.com" target="
-                _blank" class="footer_icon"><i class="fab fa-twitter"></i></a>
-                <a href="https://www.facebook.com" target="
-                _blank" class="footer_icon"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.linkedin.com" target="
-                _blank" class="footer_icon"><i class="fab fa-linkedin"></i></a>
-                <a href="https://www.pinterest.com" target="
-                _blank" class="footer_icon"><i class="fab fa-pinterest"></i></a>
-            </div>
-            <!-- End of footer icons -->
-            <!-- Copyright -->
-            <p class="copyright">Copyright &copy; SPD - Stock Prediction Device <span id="date"></span> all rights reserved.</p>
-            <!-- End of Copyright -->
-    
-       </footer>
-       <!-- Javascript -->
-       <script src="{% static './JS/jsfun.js' %}"></script>
-    
-       <!-- End of footer -->
-       {{data}}
-    
-    <!-- logout -->
-       <script>
-        document.getElementById('logoutBtn').addEventListener('click', function () {
-          // Clear user data from localStorage
-          localStorage.removeItem('userData');
-          alert("You have been logged out.");
-          location.reload();
-        });
-      </script>
-    </body>
-</div>
+  <!-- Home -->
+  <div class="container-home">
+    <header id="home">
+      <nav class="navbar">
+        <div class="nav_links">
+          <a href="#home">Home</a>
+          <a href="#sc1">Most Active</a>
+          <a href="#sc2">Most Reliable</a>
+          <a href="#sc3">Top Gainers</a>
+          <a href="#sc4">Top Losers</a>
+          <a href="#sc5">About Us</a>
+        </div>
+        <button id="logoutBtn">Logout</button>
+      </nav>
 
-<!-- Combined Script Logic -->
-<script>
+      <a href="https://finance.yahoo.com/trending-tickers/" 
+        target="_blank" 
+        class="btn btn-primary" 
+        style="background-color:#007bff; color:white; border-radius:8px; padding:10px 20px; transition:0.3s;">
+        🔍 Click Here to Predict Real-Time Stock Market
+       </a>
+        <div class="tool_center">
+            <strong>Note:</strong> Click the button above to access Yahoo Finance's trending tickers for real-time stock market predictions.
+        </div>
+
+      <div class="hero" id="sc1">
+        <div>
+          <h1 class="hero_title">Most Active</h1>
+          <p>Top 10 companies participating very actively in the market amongst the others.</p>
+          <a href="mostactive.html" class="btn_white">Check</a>
+        </div>
+      </div>
+
+      <div class="hero_1" id="sc2">
+        <div>
+          <h1 class="hero_title">Our Recommendation</h1>
+          <p>The most reliable companies to plan and invest our shares in.</p>
+          <a href="globalmarket.html" class="btn_white">Check</a>
+        </div>
+      </div>
+
+      <div class="hero_2" id="sc3">
+        <div>
+          <h1 class="hero_title">Top Gainers</h1>
+          <p>Top 10 companies currently gaining most of the profit!</p>
+          <a href="topgainer.html" class="btn_white">Check</a>
+        </div>
+      </div>
+
+      <div class="hero_3" id="sc4">
+        <div>
+          <h1 class="hero_title">Top Losers</h1>
+          <p>Companies facing losses in their shares over the period. Not a good idea/time to invest in them!</p>
+          <a href="toploser.html" class="btn_white">Check</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="section about" id="sc5">
+      <div class="title_wrapper text-center">
+        <h2 class="title">About <span class="subtitle sp">Us</span></h2>
+      </div>
+
+      <div class="about_center section_center container py-5">
+        <div class="about_info">
+          <h3>Our Team</h3>
+          <p><strong>We are students from Aditya College of Engineering and Technology</strong></p>
+          <p><em>Department of Computer Science Engineering (Artificial Intelligence and Machine Learning)</em></p>
+          <ul>
+            <li><strong>P. Gowri Shankar</strong> – Roll No: 22MH1A42C2</li>
+            <li><strong>K. Eswar Pavan Kumar</strong> – Roll No: 22MH1A42A0</li>
+            <li><strong>V. Murali Krishna</strong> – Roll No: 22MH1A4286</li>
+            <li><strong>L. Sai Krishna</strong> – Roll No: 22MH1A42A8</li>
+            <li><strong>T. Abhilash</strong> – Roll No: 22MH1A42D7</li>
+          </ul>
+          <p>We built this Stock Prediction Device as part of our academic journey to explore intelligent solutions in finance. 🧠📈</p>
+          <a href="javascript:void(0)" class="btn_white" id="readMoreBtn">Read More</a>
+
+          <div class="read-more-content" id="readMoreContent">
+            <h3>About Our Project – Stock Prediction Device (SPD)</h3>
+            <p>Our Stock Prediction Device simplifies stock market analysis, helping new investors make data-driven investment decisions confidently.</p>
+            <h4>Our Inspiration</h4>
+            <p>As students passionate about AI and finance, we applied machine learning to understand stock behavior and make smarter predictions.</p>
+            <h4>How It Works</h4>
+            <ul>
+              <li>Predicts future stock trends using machine learning 📊</li>
+              <li>Displays most active, top gainers, and top losers</li>
+              <li>Provides visual analytics with Plotly & Yahoo Finance API</li>
+            </ul>
+            <h4>Technologies Used</h4>
+            <p>Python (Django), HTML, CSS, JavaScript, Pandas, NumPy, Plotly, Scikit-learn</p>
+            <h4>Our Vision</h4>
+            <p>To create an intelligent, educational platform that bridges AI and finance — promoting data-driven investment awareness among youth.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer_links">
+        <a href="#home">Home</a>
+        <a href="#sc1">Most Active</a>
+        <a href="#sc2">Most Reliable</a>
+        <a href="#sc3">Top Gainers</a>
+        <a href="#sc4">Top Losers</a>
+        <a href="#sc5">About Us</a>
+      </div>
+      <p class="copyright">Copyright © Stock Market Analysis <span id="date"></span> All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script>
     function showSection(section) {
-        document.querySelector('.signUp').style.display = section === 'signup' ? 'flex' : 'none';
-        document.querySelector('.logIn').style.display = section === 'login' ? 'flex' : 'none';
-        document.querySelector('.container-home').style.display = section === 'home' ? 'block' : 'none';
+      document.querySelector('.signUp').style.display = section === 'signup' ? 'flex' : 'none';
+      document.querySelector('.logIn').style.display = section === 'login' ? 'flex' : 'none';
+      document.querySelector('.container-home').style.display = section === 'home' ? 'block' : 'none';
     }
 
     const user = localStorage.getItem('userData');
-    if (!user) {
-        showSection('signup');
-    } else {
-        showSection('home');
-    }
+    if (!user) showSection('signup'); else showSection('home');
 
-    // Signup logic
-    document.getElementById('signupForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const name = document.querySelector('.signUp .name').value.trim();
-        const email = document.querySelector('.signUp .email').value.trim();
-        const password = document.querySelector('.signUp .password').value;
-
-        if (!name || !email || !password) {
-            alert("All fields are required!");
-            return;
-        }
-
-        localStorage.setItem('userData', JSON.stringify({name, email, password}));
-        alert("Signup successful!");
-        showSection('login');
-        document.getElementById('signupForm').reset();
+    document.getElementById('signupForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.querySelector('.signUp .name').value.trim();
+      const email = document.querySelector('.signUp .email').value.trim();
+      const password = document.querySelector('.signUp .password').value;
+      if (!name || !email || !password) return alert("All fields are required!");
+      localStorage.setItem('userData', JSON.stringify({name, email, password}));
+      alert("Signup successful!");
+      showSection('login');
     });
 
-    // Login logic
-    document.getElementById('loginForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const email = document.querySelector('.logIn .email').value.trim();
-        const password = document.querySelector('.logIn .password').value;
-        const messageDiv = document.getElementById('message');
-        const storedUser = JSON.parse(localStorage.getItem('userData'));
-
-        if (storedUser && storedUser.email === email && storedUser.password === password) {
-            messageDiv.textContent = "Login successful!";
-            messageDiv.className = "message success";
-            setTimeout(() => {
-                showSection('home');
-            }, 1000);
-            document.getElementsByClassName("logIn")[0].style.display="none";
-            document.getElementsByClassName("container")[0].style.display="block";
-        } else {
-            messageDiv.textContent = "Invalid email or password.";
-            messageDiv.className = "message error";
-        }
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.querySelector('.logIn .email').value.trim();
+      const password = document.querySelector('.logIn .password').value;
+      const storedUser = JSON.parse(localStorage.getItem('userData'));
+      const messageDiv = document.getElementById('message');
+      if (storedUser && storedUser.email === email && storedUser.password === password) {
+        messageDiv.textContent = "Login successful!";
+        messageDiv.className = "message success";
+        setTimeout(() => showSection('home'), 1000);
+      } else {
+        messageDiv.textContent = "Invalid email or password.";
+        messageDiv.className = "message error";
+      }
     });
 
-    // Logout logic
-    document.addEventListener('DOMContentLoaded', function () {
-        const logoutBtn = document.getElementById('logoutBtn');
-        if (logoutBtn) {
-            logoutBtn.addEventListener('click', function () {
-                localStorage.removeItem('userData');
-                alert("You have been logged out.");
-                location.reload();
-            });
-        }
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('userData');
+      alert("You have been logged out.");
+      location.reload();
     });
-</script>
 
+    // Read More Toggle
+    const readMoreBtn = document.getElementById('readMoreBtn');
+    const readMoreContent = document.getElementById('readMoreContent');
+    let expanded = false;
+    readMoreBtn.addEventListener('click', () => {
+      expanded = !expanded;
+      readMoreContent.style.display = expanded ? 'block' : 'none';
+      readMoreBtn.textContent = expanded ? 'Read Less' : 'Read More';
+    });
+  </script>
 </body>
 </html>

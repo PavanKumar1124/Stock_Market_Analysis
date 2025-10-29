@@ -1,57 +1,16 @@
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content=-"ie=edge">
-    <title>SPD - Prediction Tool</title>
-    <!-- font awesome -->
-    <link rel="stylesheet" href="{% static 'fontawesome-free-5.9.0-web\css\all.min.css' %}">
-    <!-- css file -->
-    <link rel="stylesheet" href="{% static './CSS/mtool.css' %}">
-    <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="{% static './images/favi/apple-touch-icon.png' %}">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/css/select2.min.css" rel="stylesheet" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
-    <link rel="icon" type="image/png" sizes="32x32" href="{% static './images/favi/favicon-32x32.png' %}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{% static './images/favi/favicon-16x16.png' %}">
-    <link rel="manifest" href="{% static './images/favi/site.webmanifest' %}">
-</head>
-<body>
-    <div class="full_screen">
-        <div class="container">
-                <img src="{% static './images/android-chrome-192x192.png' %}" alt="" class="logo_human" style="opacity: 0.1, z-index= 999">
-            <div class="form_box">
-                <form action="input" method="POST">
-                        {% csrf_token %}
-                    <h2>Choose Company Name</h2>
-                    <select class="button1" name="pass" required>
+
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <meta http-equiv="X-UA-Compatible" content="ie=edge" /> <title>SPD - AI Stock Prediction Tool</title> <!-- Font Awesome --> <link rel="stylesheet" href="{% static 'fontawesome-free-5.9.0-web/css/all.min.css' %}"> <!-- Select2 --> <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/css/select2.min.css" rel="stylesheet" /> <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script> <!-- Custom CSS --> <link rel="stylesheet" href="{% static './CSS/mtool.css' %}"> <!-- Favicon --> <link rel="apple-touch-icon" sizes="180x180" href="{% static './images/favi/apple-touch-icon.png' %}"> <link rel="icon" type="image/png" sizes="32x32" href="{% static './images/favi/favicon-32x32.png' %}"> <link rel="icon" type="image/png" sizes="16x16" href="{% static './images/favi/favicon-16x16.png' %}"> <link rel="manifest" href="{% static './images/favi/site.webmanifest' %}"> <style> body { background: linear-gradient(135deg, #1e272e, #485460); font-family: "Poppins", sans-serif; color: #fff; display: flex; flex-direction: column; min-height: 100vh; justify-content: space-between; margin: 0; overflow-x: hidden; } .container { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 80vh; } .form_box { background: rgba(255, 255, 255, 0.1); padding: 40px 50px; border-radius: 15px; box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); width: 90%; max-width: 420px; } h2 { margin-bottom: 20px; color: #ffdd59; } select { width: 100%; padding: 12px; border-radius: 6px; border: none; font-size: 16px; background-color: #fff; color: #000; } .button3 { margin-top: 20px; padding: 10px 20px; background-color: #00a8ff; color: #fff; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; width: 100%; transition: 0.3s; } .button3:hover { background-color: #0097e6; transform: scale(1.02); } .note { margin-top: 15px; font-size: 14px; color: #dcdde1; } .yahoo-btn { display: inline-block; margin-top: 25px; text-decoration: none; color: #fff; background-color: #273c75; padding: 10px 20px; border-radius: 6px; transition: 0.3s; } .yahoo-btn:hover { background-color: #40739e; } .footer_banner { background: #000; text-align: center; padding: 15px; font-size: 14px; color: #ccc; } .footer_banner span { color: #ffdd59; } </style> </head> <body> <div class="container"> <div class="form_box"> <form action="{% url 'input' %}" method="POST"> {% csrf_token %} <h2>Choose a Company for Prediction</h2> <select class="company-select" name="pass" required> <option value="">-- Select Company --</option> <option value="ADANIPORTS">ADANI PORTS</option> <option value="ASIANPAINT">ASIAN PAINTS</option> <option value="AXISBANK">AXIS BANK</option> <option value="BAJAJ-AUTO">BAJAJ AUTO</option> <option value="BHARATIARTL">BHARATI AIRTEL</option> <option value="COALINDIA">COAL INDIA</option> <option value="DRREDDY">DR. REDDY</option> <option value="HDFC">HDFC</option> <option value="HDFCBANK">HDFC BANK</option> <option value="HEROMOTOCO">HERO MOTOCORP</option> <option value="HINDUNILVR">HINDUSTAN UNILEVER</option> <option value="ICICIBANK">ICICI BANK</option> <option value="RELIANCE">RELIANCE</option> <option value="SBIN">STATE BANK OF INDIA</option> <option value="TATAMOTORS">TATA MOTORS</option> </select>
+    <button type="submit" class="button3">Predict Now</button>
+  </form>
+
+  <p class="note">Our AI model predicts future stock trends based on the latest 2025 data.</p>
+
+  <a href="https://finance.yahoo.com/trending-tickers/" target="_blank" class="yahoo-btn">
+    <i class="fas fa-chart-line"></i> View Real-Time Stock Market
+  </a>
+</div>
+</div> <footer class="footer_banner"> <h2 class="footer_text">Welcome to <span>SPD</span> | All Rights Reserved © 2025</h2> </footer> <script> // Enhance the dropdown with Select2 document.addEventListener("DOMContentLoaded", () => { $('.company-select').select2({ placeholder: "Select a company", allowClear: true }); }); </script> </body> </html>
 
 
-                        <option value="ADANIPORTS" class="button2">ADANIPORTS</option>
-                        <option value="ASIANPAINT" class="button2">ASIANPAINT</option>
-                        <option value="AXISBANK" class="button2">AXISBANK</option>
-                        <option value="BAJAJ-AUTO" class="button2">BAJAJ-AUTO</option>
-                        <option value="BHARATIARTL;" class="button2">BHARATIARTL</option>
-                        <option value="COALINDIA" class="button2">COALINDIA</option>
-                        <option value="DRREDDY" class="button2">DRREDDY</option>
-                        <option value="HDFC" class="button2">HDFC</option>
-                        <option value="HDFCBANK" class="button2">HDFCBANK</option>
-                        <option value="HEROMOTOCO" class="button2">HEROMOTOCO</option>
-                        <option value="HINDUNILVR" class="button2">HINDUNILVR</option>
-                        <option value="ICICIBANK" class="button2">ICICIBANK</option>
-                        <option value="RELIANCE" class="button2">RELIANCE</option>
-                        <option value="SBIN" class="button2">SBIN</option>
-                        <option value="TATAMOTORS" class="button2">TATAMOTORS</option>
-                    </select>  
-                    <button type="submit" class="button3">submit</button>  
-                </form>
-            </div>
-        </div>
-        <footer class="footer_banner">
-           <h2 class="footer_text">Welcome to &copy;SPD All Right Reserved</h2>
-        </footer>
-    </div>
-</body>
-</html>
+

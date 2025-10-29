@@ -1,25 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>SPD - About us</title>
-    <!-- font awesome -->
-    <link rel="stylesheet" href="fontawesome-free-5.9.0-web\css\all.min.css">
-    <!-- css file -->
-    <link rel="stylesheet" href="./CSS/mglobal.css">
-    <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="./images/favi/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="./images/favi/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="./images/favi/favicon-16x16.png">
-<link rel="manifest" href="./images/favi/site.webmanifest">
-</head>
-<header id="home">
-    <div class="back">
-        <div class="link">
-            <a href="home.html">Back to Home Page</a>
-        </div>
-    </div>
+{% load static %}
 
-</header>
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <meta http-equiv="X-UA-Compatible" content="ie=edge"> <title>About Us - Stock Prediction Device (SPD)</title> <!-- Font Awesome --> <link rel="stylesheet" href="{% static 'fontawesome-free-5.9.0-web/css/all.min.css' %}"> <!-- Custom CSS --> <link rel="stylesheet" href="{% static 'CSS/mglobal.css' %}"> <!-- Favicon --> <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/favi/apple-touch-icon.png' %}"> <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favi/favicon-32x32.png' %}"> <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favi/favicon-16x16.png' %}"> <link rel="manifest" href="{% static 'images/favi/site.webmanifest' %}"> <style> body { background: #0f172a; color: #f1f5f9; font-family: "Poppins", sans-serif; margin: 0; padding: 0; } nav { background: #1e293b; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; color: white; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3); } nav a { color: #e2e8f0; text-decoration: none; margin-left: 20px; transition: 0.3s; } nav a:hover { color: #38bdf8; } .container { max-width: 900px; margin: 60px auto; padding: 40px; background: #1e293b; border-radius: 12px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); } h2 { color: #38bdf8; text-align: center; margin-bottom: 20px; } p { line-height: 1.7; color: #e5e7eb; margin-bottom: 20px; } .team { margin-top: 40px; } .team h3 { color: #facc15; text-align: center; margin-bottom: 10px; } ul { list-style: none; padding: 0; text-align: center; } ul li { margin: 8px 0; color: #cbd5e1; } a.back-home { display: inline-block; background: #2563eb; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; transition: 0.3s; } a.back-home:hover { background: #1d4ed8; } footer { background: #111827; color: #9ca3af; text-align: center; padding: 15px; margin-top: 40px; font-size: 14px; } </style> </head> <body> <!-- Navbar --> <nav> <div><strong>📈 About SPD</strong></div> <div> <a href="{% url 'home' %}">Home</a> <a href="{% url 'result' %}">Stock Dashboard</a> <a href="/admin/">Admin</a> </div> </nav> <!-- About Section --> <div class="container"> <h2>About Our Project</h2> <p> The <strong>Stock Prediction Device (SPD)</strong> is an intelligent system designed by students of <strong>Aditya College of Engineering and Technology</strong> to analyze, visualize, and predict real-time stock trends. Our goal is to make investment decisions more informed, data-driven, and beginner-friendly. </p> <p> Using technologies like <strong>Python, Django, Machine Learning, and Plotly</strong>, we built a platform that tracks top gainers, losers, and active stocks using live Yahoo Finance data. </p>
+
+<div class="team">
+  <h3>👩‍💻 Our Team</h3>
+  <ul>
+    <li><strong>P. Gowri Shankar</strong> – Roll No: 22MH1A42C2</li>
+    <li><strong>K. Eswar Pavan Kumar</strong> – Roll No: 22MH1A42A0</li>
+    <li><strong>V. Murali Krishna</strong> – Roll No: 22MH1A4286</li>
+    <li><strong>L. Sai Krishna</strong> – Roll No: 22MH1A42A8</li>
+    <li><strong>T. Abhilash</strong> – Roll No: 22MH1A42D7</li>
+  </ul>
+</div>
+
+<div style="text-align:center; margin-top:30px;">
+  <a href="{% url 'home' %}" class="back-home">
+    <i class="fas fa-arrow-left"></i> Back to Home
+  </a>
+</div>
+</div> <footer> <p>Copyright © 2025 Stock Prediction Device | All Rights Reserved</p> </footer> </body> </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
